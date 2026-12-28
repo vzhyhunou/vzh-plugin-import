@@ -75,7 +75,7 @@ describe('ImportService', () => {
       const consume = jest.fn();
       const service = createService(zip);
 
-      await service.resources((resource, name) => name === 'item-2', consume);
+      await service.resources((_, name) => name === 'item-2', consume);
 
       expect(consume).toHaveBeenCalledTimes(1);
       expect(consume).toHaveBeenCalledWith('users', { id: 2 });
