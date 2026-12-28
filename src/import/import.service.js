@@ -1,4 +1,4 @@
-import { Dependencies, Injectable } from '@nestjs/common';
+import { Dependencies } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import path from 'path';
 import AdmZip from 'adm-zip';
@@ -7,7 +7,6 @@ import { getConfig } from './import.config';
 const RESOURCES = 'resources';
 const STATIC = 'static';
 
-@Injectable()
 @Dependencies(ConfigService)
 export class ImportService {
   constructor(configService) {
